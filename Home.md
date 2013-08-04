@@ -1,7 +1,7 @@
 # TS2 - Train Signalling Simulation
 
 ## Overview
-"Train Signalling Simulation" (TS2) is a simulation game where you have to dispatch trains across an area and keep them on schedule.
+"Train Signalling Simulation" (TS2) is a simulation game where you have to dispatch trains across an area and keep them on schedule. See homepage for more details.
 
 ## Links
 * [TS2 Homepage](http://ts2.sf.net)
@@ -58,3 +58,6 @@ See the [How to create your own Simulation](http://ts2.sourceforge.net/create_si
 ## Known bugs
 - When reversing a train, the previous route is not cancelled, and the track remains highlighted.
 - When running with simulation speeds above 5x, trains sometime overtake red signals. 
+
+## Roadmap
+The objective for next version (0.3) is to have an integrated graphical editor so that users can easily create their own simulations.
