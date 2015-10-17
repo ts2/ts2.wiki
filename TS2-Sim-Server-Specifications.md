@@ -9,12 +9,12 @@ It can be run:
 The TS2 sim server tasks are
 
 - To centralize the game data, that is:
-      -  Scenery layout (The track items, and how they are connected to each other, their states, etc.)
+      - Scenery layout (The track items, and how they are connected to each other, their states, etc.)
       - Possible and set routes
       - Services and Trains
 -    To enforce interlocking by calling in turn the appropriate managers on :
-     -   Route setting/unsetting
-     -  Change of points position
+     - Route setting/unsetting
+     - Change of points position
      - Update of signals aspects
 -    Make the clock tick
 
@@ -38,6 +38,35 @@ With this in mind, the following requirements must be met by the sim server:
 - The sim server will register managers and clients as they connect. The sim server will NOT search for clients or managers.
 - Sim server will include full test suite.
 
+# Detailed specification
+
+## Signal aspect calculation
+Signal aspect calculation is done by the signal item manager and NOT by the sim server. The sim server only sets the aspect of each signal according to what is defined by the signal item manager.
+
+Only one signal item manager can be registered at a time by the sim server. Further registration trials should be denied by the sim server.
+
+## Route setting
+Route setting will be implemented this way:
+- Client request activation of a given route
+- Server sends request to route manager to check if route can be activated. 
+    - If there are several route managers registered, the server takes 'AND's the response of each manager to define if the route can be activated
+    - If no route manager is registered, then it is assumed that the route CAN be activated so that the sim server can run without route managers.
+
+    If the route cannot be activated, then the server replies with an error code and quits route actication process.
+
+- Server sends requests to points item manager to check whether the points can be set in the position needed by the route
+    - If there are several points item managers registered, the server takes 'AND's the response of each manager for each points to define if the points can be set in the needed position
+    - If no route manager is registered, then it is assumed that the response is True (points can be set as needed) so that the sim server can run without points item managers.
+        
+    If one of the points cannot be set to the requested position, then the server replies with an error code and quits route actication process.
+
+- Server sends a trigger to the signal item manager to recalculate signal aspects. If no signal item manager is registered, then the signal aspects are not modified. 
+
+## Train position calculation
+Train position is calculated by the trains manager and NOT by the sim server. The sim server only sets the trains position according to what the trains manager requires.
+
+Several train managers can be registered at the sim server, but each train should be assigned a single trains manager to define its position. This will allow to have different train behaviours in the same simulation (e.g. because they are from different companies, or different types).
+
 # Development Steps
 
 Proof of concepts for TS2 sim server in different languages (e.g. Golang, C++, python) are welcome. 
@@ -57,8 +86,9 @@ To pass this step, the sim server must:
 
 ## Step three: Implement TS2 internals
 
-- Route setting
-- Train positions
+- Implement signal aspect modification
+- Implement route setting
+- Implement train positions modification
 
 ## Step four: Register clients and push required events (push mode)
 
