@@ -32,6 +32,8 @@ Initial game data can be downloaded from TS2 data server (through standard http,
 
 The TS2 sim server has no UI and will not depend on Qt or any of its binding. Programming language to be defined.
 
+See also [[TS2 Sim Server Specifications]]
+
 ## TS2 clients
 TS2 clients will be in charge of user interface:
 
