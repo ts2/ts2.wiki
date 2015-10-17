@@ -20,7 +20,7 @@ The TS2 sim server tasks are
     - Scenery layout (The track items, and how they are connected to each other, their states, etc.)
     - Possible and set routes
     - Services and Trains
-- To enforce interlocking by calling in turn the appropriate inputs simulator on : 
+- To enforce interlocking by calling in turn the appropriate managers on : 
     - Route setting/unsetting 
     - Change of points position
     - Update of signals aspects
@@ -45,48 +45,48 @@ Other clients can be imagined :
 ## TS2 editor
 The editor is not really a client since it does not need to communicate with the ts2 sim server. However, I will probably keep it inside the PyQt client since they share many classes.
 
-## TS2 Inputs simulators
+## TS2 Managers
 These will be independent services that are in charge of simulating all the inputs that we have in real life and that are not in a simulation.
 
-There are different input simulators, and each can have different implementations. The implementation to use will be defined in the simulation JSON definition.
+There are different managers, and each can have different implementations. The implementation to use will be defined in the simulation JSON definition.
 
-Each inputs simulator will be able to register to specific events at the TS2 sim server to be notified only when necessary.
+Each manager will be able to register to specific events at the TS2 sim server to be notified only when necessary.
 
-The inputs simulators have no UI and will not depend on Qt or any of its binding. Programming language to be defined for each.
+The managers have no UI and will not depend on Qt or any of its binding. Programming language to be defined for each.
 
-### Trains inputs simulator
-This inputs simulator is in charge of calculating the trains positions at each clock tick from data sent by the TS2 sim server and send the info back to the sim server.
+### Trains manager
+This manager is in charge of calculating the trains positions at each clock tick from data sent by the TS2 sim server and send the info back to the sim server.
 
-The reference train inputs simulator will be derived from the current TS2 implementation.
+The reference train manager will be derived from the current TS2 implementation.
 
 Other implementation may include getting the info of position from a model train set or even from real railway timetables.
 
-### Trackitems inputs simulator(s)
-This inputs simulator's main task is to send back the status of a trackitem after a command. It is both : 
+### Trackitems manager(s)
+This manager's main task is to send back the status of a trackitem after a command. It is both : 
 - an output interface through which every command to track items are sent
 - an input interface for the feedback, which enable simulating breakdowns
 
-Eg. When the TS2 sim server will be requested to move points, it will send the command to the trackitems simulator. The latter will respond with the points position (potentially after a delay of a few seconds).
+Eg. When the TS2 sim server will be requested to move points, it will send the command to the trackitems manager. The latter will respond with the points position (potentially after a delay of a few seconds).
 
-Each type of track item can use a different implementation fo trackitems inputs simulator.
+Each type of track item can use a different implementation of trackitems manager.
 
 The reference implementations will be:
-- A signalItem inputs simulator derived from the current signalLibrary mechanism in TS2 for signals
-- An 'always return True' inputs simulator for other items (no breakdown) at first.
+- A signalItem manager derived from the current signalLibrary mechanism in TS2 for signals
+- An 'always return True' manager for other items (no breakdown) at first.
 
 Other implementations can include : 
 - Sending the output to model railway through arduino 
 - Responding with more or less breakdown probability
 
-### Routes inputs simulator
-This inputs simulator's tasks are:
+### Routes manager
+This manager's tasks are:
 - To enforce route interlocking by responding to the TS2 sim server whether the route can be set/unset or not after request.
 - To destroy the route after train passes if the route is not persistent
 
 The reference implementation will be derived from the current TS2 software.
 
-### ARS inputs simulator
-This is the 'Automatic Routing System' inputs simulator. It is a software by itself which looks up in the TS2 sim server for info and sets up routes according to its built-in rules.
+### ARS manager
+This is the 'Automatic Routing System' manager. It is a software by itself which looks up in the TS2 sim server for info and sets up routes according to its built-in rules.
 
 Several implementations of ARS can be imagined to reflect different countries/technologies.
 
@@ -94,8 +94,3 @@ Several implementations of ARS can be imagined to reflect different countries/te
 This is the server for storing/exchanging simulation files. It is the extension of ts2-data repository.
 
 This part of the project is not impacted by the new architecture.
-
-# What's next ?
-Well, on my side, I will continue to work to make train splitting/joining work before we release v0.6 (sorry for the impatient, but I really want to achieve this before).
-
-Then I'll define precisely the protocol for websocket communication between the TS2 components so that if any of you is particularly interested in coding one of them, he can start doing so. 
