@@ -1,5 +1,6 @@
 - [[Home|Home]]
     - [[Roadmap]]
     - [[New Arch]]
+        - [[TS2 Sim Server Specifications]]
     - [[Docs]]
         - [[Signal Library]]
