@@ -8,5 +8,5 @@
 ## Summary
 
 - [[TS2-Roadmap|roadmap]]
-- [[New arch docs (v0.7+)|new_arch]]
+- [[New arch docs (v0.7+)|New Arch]]
 - [[Draft docs|docs]]
