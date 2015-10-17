@@ -4,4 +4,5 @@
         - [[TS2 Sim Server Specifications]]
     - [[Docs]]
         - [[Signal Library]]
+        - [[Playing (Quick Start)]]
         - [[Create a simulation]]
