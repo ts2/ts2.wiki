@@ -65,3 +65,4 @@ Now if we have 1 loco + 8 cars and we only need to split the loco but the 8 cars
 With this tab you can create the timetables.
 
 # Trains tab
+A train is an instance of train type running a service. You can define each train independently or have them generated automatically from services by clicking on the appropriate button.
