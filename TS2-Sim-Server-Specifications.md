@@ -53,9 +53,7 @@ To pass the first step, the sim server must:
 ## Step two: Serve data through websocket (pull mode)
 
 To pass this step, the sim server must:
-- To serve the incoming requests on the following route requests by returning appropriate JSON data 
-    - Route ```/object``` should return the full list of object ids
-    - Route ```/object/id``` should return the full data of the object with the given id (or code depending on the object)
+- Serve the incoming requests on objects by returning appropriate JSON data 
 
 ## Step three: Implement TS2 internals
 
