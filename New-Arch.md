@@ -6,7 +6,7 @@
 
 # New architecture
 So after we have released v0.6, my idea is to split up the software following this arch:
-![arch](https://cloud.githubusercontent.com/assets/3935559/10406132/1a113a0c-6ede-11e5-8ee7-455e84426bfc.png)
+![arch](https://github.com/ts2/ts2/blob/develop/docs/design_docs/v0.7/arch.png)
 
 ## TS2 sim server
 This is the central piece of the software. It is shipped with the TS2 release.
