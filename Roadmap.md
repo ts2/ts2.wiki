@@ -11,11 +11,11 @@ v0.6
 - [X] Also Data is now json and in ts2-data
 - [X] Ability to download sims / signals from ts2-data
 - [X] Trains shunting
-- [ ] Trains joining / splitting
+- [X] Trains splitting (joining postponed)
 - [X] New parametric signals
 - [X] French BAL signals (except blinking)
 - [ ] UK Shunt signals
-- [ ] UI improvements (toolbars, etc.)
+- [X] UI improvements (toolbars, etc.)
 - [ ] Catch exceptions when loading sims
 
 v0.7
@@ -23,6 +23,7 @@ v0.7
 - [ ] [[New arch|New arch]] with inbuilt server
 - [ ] New Online server to share data and front end to ts2 data
 - [ ] Import sims from other simulators (traindir & railway operation simulator for a start).
+- [ ] Train joining
 - [ ] Blinking signal aspects
 - [ ] Points delay and interlocking
 - [ ] Radio communication with drivers
