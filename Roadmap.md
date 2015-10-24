@@ -16,7 +16,7 @@ v0.6
 - [X] French BAL signals (except blinking)
 - [ ] UK Shunt signals
 - [X] UI improvements (toolbars, etc.)
-- [ ] Catch exceptions when loading sims
+- [X] Catch exceptions when loading sims
 
 v0.7
 =======================
