@@ -32,9 +32,9 @@ With this in mind, the following requirements must be met by the sim server:
      - The port on which to listen for websocket connections
      - A Simulation to load (given as a JSON string)
      - A list of extra JSON strings to be stored as is and that can be requested by managers (For now, we only have TSL JSON data that will be requested by the SignalItem manager).
-- Sim servers will be spawned by an external orchestrator that will manage the different simulations, which one to load, etc. 
-    - This orchestrator will be included in the client for standalone and LAN games
-    - A web orchestrator can be developed to spawn sim servers 'in the cloud' to have online gaming
+- Sim servers will be spawned by an external launcher that will manage the different simulations, which one to load, etc. 
+    - A GUI launcher will be developed for standalone and LAN games
+    - A web launcher can be developed to spawn sim servers 'in the cloud' to have online gaming
 - The sim server will register managers and clients as they connect. The sim server will NOT search for clients or managers.
 - Sim server will include full test suite.
 
