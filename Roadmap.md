@@ -14,7 +14,7 @@ v0.6
 - [X] Trains splitting (joining postponed)
 - [X] New parametric signals
 - [X] French BAL signals (except blinking)
-- [ ] UK Shunt signals
+- [X] UK Shunt signals
 - [X] UI improvements (toolbars, etc.)
 - [X] Catch exceptions when loading sims
 
