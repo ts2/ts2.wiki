@@ -44,6 +44,11 @@ Other clients can be imagined :
 - Android/iOS clients
 - "Near reality" clients in order to have the look&feel of real signalling centres, depending on countries/technologies
 
+## TS2 launcher
+The launcher will be in charge of:
+- starting all components necessary to play ts2 (i.e. a ts2 sim-server, a client and necessary managers)
+- locally managing simulation files, and resource files (such as .tsl)
+
 ## TS2 editor
 The editor is not really a client since it does not need to communicate with the ts2 sim server. However, I will probably keep it inside the PyQt client since they share many classes.
 
