@@ -22,13 +22,13 @@ v0.7
 =======================
 - [ ] [[New arch|New arch]] with inbuilt server
 - [ ] New Online server to share data and front end to ts2 data
-- [ ] Import sims from other simulators (traindir & railway operation simulator for a start).
 - [ ] Train joining
 - [ ] Blinking signal aspects
 - [ ] Points delay and interlocking
-- [ ] Radio communication with drivers
-- [ ] ARS
 
 v0.8
 =======================
+- [ ] Import sims from other simulators (traindir & railway operation simulator for a start).
+- [ ] Radio communication with drivers
+- [ ] ARS
 - [ ] Multi-player gaming
