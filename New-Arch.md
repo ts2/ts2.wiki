@@ -4,8 +4,8 @@
 - It's quite impossible to have several coders work at the same time on TS2 code.
 - We all see the interest of having a software with a lot of interfaces so that it can be used as it is now (a signalling simulation game), but there are ideas of interfacing it with real model trains for example.
 
-# New architecture
-So after we have released v0.6, my idea is to split up the software following this arch:
+# New architecture (v0.7 onwards)
+So after we have released v0.6, my idea is to split up the software following this arch starting from v0.7:
 ![arch](https://github.com/ts2/ts2/blob/develop/docs/design_docs/v0.7/arch.png)
 
 ## TS2 sim server
