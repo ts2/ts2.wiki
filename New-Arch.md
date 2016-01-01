@@ -6,7 +6,7 @@
 
 # New architecture (v0.7 onwards)
 So after we have released v0.6, my idea is to split up the software following this arch starting from v0.7:
-![arch](https://github.com/ts2/ts2/blob/develop/docs/design_docs/v0.7/arch.png)
+![arch](https://github.com/ts2/ts2/blob/nextarch/docs/design_docs/v0.7/arch.png)
 
 ## TS2 sim server
 This is the central piece of the software. It is shipped with the TS2 release.
