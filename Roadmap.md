@@ -20,6 +20,8 @@ v0.6
 
 v0.7
 =======================
+See also [[Developers TODO]].
+
 - [ ] [[New arch|New arch]] with inbuilt server
 - [ ] New Online server to share data and front end to ts2 data
 - [ ] Train joining
