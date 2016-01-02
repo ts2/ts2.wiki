@@ -38,8 +38,8 @@ All communications over websocket are formatted as JSON strings.
 Clients send their requests with the following format:
 ```JSON
 {
-    "object": "TS2Object",
-    "action": "TS2ObjectAction",
+    "object": "TS2_OBJECT",
+    "action": "TS2_OBJECT_ACTION",
     "params": {
         ...
     }
@@ -47,3 +47,81 @@ Clients send their requests with the following format:
 ```
 The `params` object format depends on the `object` and `action` requested and are detailed in the rest of this document along with the expected response of the server.
 
+#Client -> server requests (pull mode)
+
+This section explains the different requests that a client can make to retrieve information from the server. These requests are sorted by object and action.
+
+##Server
+###login
+
+This request must be made by all clients to be allowed to communicate with the server over websocket.
+
+**Request**
+```JSON
+{
+    "object": "Server",
+    "action": "login",
+    "params": {
+        "type": "LOGIN_TYPE",
+        "subtype": "LOGIN_SUB_TYPE",
+        "token": "LOGIN_TOKEN"
+    }
+}
+```
+`LOGIN_TYPE`: Can be either `client` for a TS2 client or `manager` for a TS2 manager
+
+`LOGIN_SUB_TYPE` (optional): For `"type": "manager"` it can be any of `routes`, `trackitems`, `trains` or `ars`. Unused if `"type": "client"`. 
+
+`LOGIN_TOKEN`: The secret token to connect with. If `"type": "manager"` it must match the `manager-token` option of the loaded simulation. If `"type": "client"` it must match the `client-token` option of the loaded simulation.
+
+**Response**
+```JSON
+{
+    "status": "STATUS",
+    "message": "MESSAGE"
+}
+```
+`STATUS`: Can be either `OK` or `KO`
+
+`MESSAGE`: Human readable message explaining the failure if any
+
+##Simulation
+###dump
+
+##TrackItem
+###list
+
+###show
+
+##Route
+###list
+
+###show
+
+###activate
+
+###deactivate
+
+##TrainType
+###list
+
+###show
+
+##Service
+###list
+
+###show
+
+##Train
+###list
+
+###show
+
+###update
+
+##Message
+###list
+
+###show
+
+###add
