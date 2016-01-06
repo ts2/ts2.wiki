@@ -47,6 +47,22 @@ Clients send their requests with the following format:
 ```
 The `params` object format depends on the `object` and `action` requested and are detailed in the rest of this document along with the expected response of the server.
 
+The server will reply with the following format:
+```JSON
+{
+    "msgType": "MSG_TYPE",
+    "data": {
+        ...
+    }
+}
+```
+
+`MSG_TYPE` can be one of the following:
+
+- `response`: This is a response to a request made by the client
+- `event`: This is a message sent by the server to inform the client about an event. It does not require the client to reply.
+- `request`: This is a message sent by the server which requires the client to reply.
+
 #Client -> server requests (pull mode)
 
 This section explains the different requests that a client can make to retrieve information from the server. These requests are sorted by object and action.
@@ -72,13 +88,16 @@ This request must be made by all clients to be allowed to communicate with the s
 
 `LOGIN_SUB_TYPE` (optional): For `"type": "manager"` it can be any of `routes`, `trackitems`, `trains` or `ars`. Unused if `"type": "client"`. 
 
-`LOGIN_TOKEN`: The secret token to connect with. If `"type": "manager"` it must match the `manager-token` option of the loaded simulation. If `"type": "client"` it must match the `client-token` option of the loaded simulation.
+`LOGIN_TOKEN`: The secret token to connect with. If `"type": "manager"` it must match the `managerToken` option of the loaded simulation. If `"type": "client"` it must match the `clientToken` option of the loaded simulation.
 
 **Response**
 ```JSON
 {
-    "status": "STATUS",
-    "message": "MESSAGE"
+    "msgType": "response",
+    "data": {
+        "status": "STATUS",
+        "message": "MESSAGE"
+    }
 }
 ```
 `STATUS`: Can be either `OK` or `KO`
