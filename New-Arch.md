@@ -1,4 +1,4 @@
-# Current situation
+# Current situation up to 0.6
 - GUI and simulation logic are mixed up (although I tried to separate them and make them talk through signal/slot mechanism, it is not always as clear). The monolithic construction of TS2 makes it hard for a newcomer to understand how it works.
 - Namespaces are just awful. Just don't ask me why a file is inside a folder and not another one. And we have circular references which have been worked around in a very ugly manner...
 - It's quite impossible to have several coders work at the same time on TS2 code.
