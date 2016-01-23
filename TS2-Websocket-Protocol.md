@@ -63,6 +63,23 @@ The server will reply with the following format:
 - `event`: This is a message sent by the server to inform the client about an event. It does not require the client to reply.
 - `request`: This is a message sent by the server which requires the client to reply.
 
+##Standard Responses
+Here are described standard responses that are expected by several requests.
+
+###Status Response
+```JSON
+{
+    "msgType": "response",
+    "data": {
+        "status": "STATUS",
+        "message": "MESSAGE"
+    }
+}
+```
+`STATUS`: Can be either `OK` or `KO`
+
+`MESSAGE`: Human readable message explaining the failure if any
+
 #Client -> server requests (pull mode)
 
 This section explains the different requests that a client can make to retrieve information from the server. These requests are sorted by object and action.
@@ -91,21 +108,40 @@ This request must be made by all clients to be allowed to communicate with the s
 `LOGIN_TOKEN`: The secret token to connect with. If `"type": "manager"` it must match the `managerToken` option of the loaded simulation. If `"type": "client"` it must match the `clientToken` option of the loaded simulation.
 
 **Response**
-```JSON
-{
-    "msgType": "response",
-    "data": {
-        "status": "STATUS",
-        "message": "MESSAGE"
-    }
-}
-```
-`STATUS`: Can be either `OK` or `KO`
 
-`MESSAGE`: Human readable message explaining the failure if any
+A [Status Response](#status-response) will be returned by the server.
 
 ##Simulation
 ###dump
+###start
+This request starts the simulation clock. Note that the simulation remains paused on startup until you call start.
+
+**Request**
+```JSON
+{
+    "object": "Simulation",
+    "action": "start"
+}
+```
+
+**Response**
+
+A [Status Response](#status-response) will be returned by the server.
+
+###pause
+This request stops the simulation clock. Call start to unpause.
+
+**Request**
+```JSON
+{
+    "object": "Simulation",
+    "action": "pause"
+}
+```
+
+**Response**
+
+A [Status Response](#status-response) will be returned by the server.
 
 ##TrackItem
 ###list
