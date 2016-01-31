@@ -143,6 +143,51 @@ This request stops the simulation clock. Call start to unpause.
 
 A [Status Response](#status-response) will be returned by the server.
 
+###register
+This request adds this client to the list of registered clients for the given event. Each time this event is fired in the simulation, the client will get notified through the websocket connection.
+
+**Request**
+```JSON
+{
+    "object": "Simulation",
+    "action": "register",
+    "params":{
+        "event": "EVENT_NAME",
+        "ids": []
+    }
+}
+```
+`EVENT_NAME`: The name of the event for which to register. 
+
+`ids` (optional): list of ids (as strings) or codes of simulation objects for which we register. If this parameter is omitted, the client is registered for events from any object. If the list is empty, the client will not be notified.
+
+Possible events are:
+- `clock`: the client will get notified at each clock tick with the simulation current time.
+
+**Response**
+
+A [Status Response](#status-response) will be returned by the server.
+
+###unregister
+This request removes this client to the list of registered clients for the given event.
+
+**Request**
+```JSON
+{
+    "object": "Simulation",
+    "action": "unregister",
+    "params":{
+        "event": "EVENT_NAME"
+    }
+}
+```
+`EVENT_NAME`: The name of the event from which to unregister. 
+
+List of possible events is given [here](#register).
+
+**Response**
+
+A [Status Response](#status-response) will be returned by the server.
 ##TrackItem
 ###list
 
