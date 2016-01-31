@@ -127,7 +127,7 @@ This request adds this client to the list of registered clients for the given ev
 ```
 `EVENT_NAME`: The name of the event for which to register. 
 
-`ids` (optional): list of ids (as strings) or codes of simulation objects for which we register. If this parameter is omitted, the client is registered for events from any object. If the list is empty, the client will not be notified.
+`ids` (optional): list of ids (as strings) or codes of simulation objects for which we register. If this parameter is omitted or the list is empty, the client is registered for events from any object.
 
 Possible events are:
 - `clock`: the client will get notified at each clock tick with the simulation current time.
