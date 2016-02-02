@@ -84,28 +84,28 @@ Here are described standard responses that are expected by several requests.
 
 This section explains the different requests that a client can make to retrieve information from the server. These requests are sorted by object and action.
 
-##Server
-###login
+##server
+###register
 
 This request must be made by all clients to be allowed to communicate with the server over websocket.
 
 **Request**
 ```JSON
 {
-    "object": "Server",
-    "action": "login",
+    "object": "server",
+    "action": "register",
     "params": {
-        "type": "LOGIN_TYPE",
-        "subtype": "LOGIN_SUB_TYPE",
-        "token": "LOGIN_TOKEN"
+        "type": "REGISTER_TYPE",
+        "subtype": "REGISTER_SUB_TYPE",
+        "token": "REGISTER_TOKEN"
     }
 }
 ```
-`LOGIN_TYPE`: Can be either `client` for a TS2 client or `manager` for a TS2 manager
+`REGISTER_TYPE`: Can be either `client` for a TS2 client or `manager` for a TS2 manager
 
-`LOGIN_SUB_TYPE` (optional): For `"type": "manager"` it can be any of `routes`, `trackitems`, `trains` or `ars`. Unused if `"type": "client"`. 
+`REGISTER_SUB_TYPE` (optional): For `"type": "manager"` it can be any of `routes`, `trackitems`, `trains` or `ars`. Unused if `"type": "client"`. 
 
-`LOGIN_TOKEN`: The secret token to connect with. If `"type": "manager"` it must match the `managerToken` option of the loaded simulation. If `"type": "client"` it must match the `clientToken` option of the loaded simulation.
+`REGISTER_TOKEN`: The secret token to connect with. If `"type": "manager"` it must match the `managerToken` option of the loaded simulation. If `"type": "client"` it must match the `clientToken` option of the loaded simulation.
 
 **Response**
 
@@ -117,7 +117,7 @@ This request adds this client to the list of registered clients for the given ev
 **Request**
 ```JSON
 {
-    "object": "Simulation",
+    "object": "server",
     "action": "addListener",
     "params":{
         "event": "EVENT_NAME",
@@ -142,7 +142,7 @@ This request removes this client to the list of registered clients for the given
 **Request**
 ```JSON
 {
-    "object": "Simulation",
+    "object": "server",
     "action": "removeListener",
     "params":{
         "event": "EVENT_NAME"
@@ -156,7 +156,7 @@ List of possible events is given [here](#register).
 **Response**
 
 A [Status Response](#status-response) will be returned by the server.
-##Simulation
+##simulation
 ###dump
 ###start
 This request starts the simulation clock. Note that the simulation remains paused on startup until you call start.
@@ -164,7 +164,7 @@ This request starts the simulation clock. Note that the simulation remains pause
 **Request**
 ```JSON
 {
-    "object": "Simulation",
+    "object": "simulation",
     "action": "start"
 }
 ```
@@ -179,7 +179,7 @@ This request stops the simulation clock. Call start to unpause.
 **Request**
 ```JSON
 {
-    "object": "Simulation",
+    "object": "simulation",
     "action": "pause"
 }
 ```
@@ -189,7 +189,7 @@ This request stops the simulation clock. Call start to unpause.
 A [Status Response](#status-response) will be returned by the server.
 
 
-##TrackItem
+##trackItem
 ###list
 
 ###show
@@ -203,24 +203,24 @@ A [Status Response](#status-response) will be returned by the server.
 
 ###deactivate
 
-##TrainType
+##trainType
 ###list
 
 ###show
 
-##Service
+##service
 ###list
 
 ###show
 
-##Train
+##train
 ###list
 
 ###show
 
 ###update
 
-##Message
+##message
 ###list
 
 ###show
