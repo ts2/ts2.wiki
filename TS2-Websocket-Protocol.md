@@ -2,8 +2,8 @@ This document defines the protocol used by the different TS2 components to commu
 
 > **Warning:** This is Work In Progress. Expect protocol to change without notice
 
-#General
-##Definitions
+# General
+## Definitions
 
 See also [[New Arch]].
 
@@ -25,13 +25,13 @@ The TS2 Sim Server is the central point of TS2. The TS2 Sim Server is the only w
 
 In this document, the word `client` is used for a websocket client (i.e. a TS2 client or a TS2 manager) unless otherwise specified.
 
-##URI
+## URI
 
 Websocket communication is made over the `/ws` URI of the sim server.
 
 On `/` will be an HTTP status page with information on the sim loaded on the server and a JS websocket client to test the websocket server.
 
-##Format
+## Format
 
 All communications over websocket are formatted as JSON strings.
 
@@ -63,10 +63,10 @@ The server will reply with the following format:
 - `event`: This is a message sent by the server to inform the client about an event. It does not require the client to reply.
 - `request`: This is a message sent by the server which requires the client to reply.
 
-##Standard Responses
+## Standard Responses
 Here are described standard responses that are expected by several requests.
 
-###Status Response
+### Status Response
 ```JSON
 {
     "msgType": "response",
@@ -80,12 +80,12 @@ Here are described standard responses that are expected by several requests.
 
 `MESSAGE`: Human readable message explaining the failure if any
 
-#Client -> server requests (pull mode)
+# Client -> server requests (pull mode)
 
 This section explains the different requests that a client can make to retrieve information from the server. These requests are sorted by object and action.
 
-##server
-###register
+## server
+### register
 
 This request must be made by all clients to be allowed to communicate with the server over websocket.
 
@@ -111,7 +111,7 @@ This request must be made by all clients to be allowed to communicate with the s
 
 A [Status Response](#status-response) will be returned by the server.
 
-###addListener
+### addListener
 This request adds this client to the list of registered clients for the given event. Each time this event is fired in the simulation, the client will get notified through the websocket connection.
 
 **Request**
@@ -136,7 +136,7 @@ Possible events are:
 
 A [Status Response](#status-response) will be returned by the server.
 
-###removeListener
+### removeListener
 This request removes this client to the list of registered clients for the given event.
 
 **Request**
@@ -156,9 +156,9 @@ List of possible events is given [here](#register).
 **Response**
 
 A [Status Response](#status-response) will be returned by the server.
-##simulation
-###dump
-###start
+## simulation
+### dump
+### start
 This request starts the simulation clock. Note that the simulation remains paused on startup until you call start.
 
 **Request**
@@ -173,7 +173,7 @@ This request starts the simulation clock. Note that the simulation remains pause
 
 A [Status Response](#status-response) will be returned by the server.
 
-###pause
+### pause
 This request stops the simulation clock. Call start to unpause.
 
 **Request**
@@ -189,40 +189,40 @@ This request stops the simulation clock. Call start to unpause.
 A [Status Response](#status-response) will be returned by the server.
 
 
-##trackItem
-###list
+## trackItem
+### list
 
-###show
+### show
 
-##Route
-###list
+## Route
+### list
 
-###show
+### show
 
-###activate
+### activate
 
-###deactivate
+### deactivate
 
-##trainType
-###list
+## trainType
+### list
 
-###show
+### show
 
-##service
-###list
+## service
+### list
 
-###show
+### show
 
-##train
-###list
+## train
+### list
 
-###show
+### show
 
-###update
+### update
 
-##message
-###list
+# #message
+### list
 
-###show
+### show
 
-###add
+### add
