@@ -151,7 +151,7 @@ This request removes this client to the list of registered clients for the given
 ```
 `EVENT_NAME`: The name of the event from which to unregister. 
 
-List of possible events is given [here](#addListener).
+List of possible events is given [here](#addlistener).
 
 **Response**
 
