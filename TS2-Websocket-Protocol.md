@@ -220,7 +220,7 @@ A [Status Response](#status-response) will be returned by the server.
 
 ### update
 
-# #message
+## message
 ### list
 
 ### show
